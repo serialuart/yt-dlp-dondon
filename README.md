@@ -2,7 +2,7 @@
 
 Plugin for yt-dlp to add support for [dondon.channel](https://dondon.channel).
 
-Allows for downloading tracks, tapes/playlists and livestreams.
+Allows for downloading tracks, tapes/playlists, previews and livestreams.
 
 ## Installation
 

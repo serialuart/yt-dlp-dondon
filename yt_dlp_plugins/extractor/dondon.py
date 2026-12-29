@@ -248,6 +248,78 @@ class DondonPlaylistIE(InfoExtractor):
         )
 
 
+class DondonPreviewIE(InfoExtractor):
+    _VALID_URL = r'https?://(?:www\.)?dondon\.channel/p/(?P<id>[a-z0-9\-]+)'
+    _TESTS = [
+        {
+            'url': 'https://dondon.channel/p/01mb1sdy6sb944fjpdas11snfd',
+            'info_dict': {
+                'id': '01mb1sdy6sb944fjpdas11snfd',
+                'title': 'test',
+            },
+            'playlist_count': 2,
+        },
+    ]
+
+    def _real_extract(self, url):
+        preview_id = self._match_id(url)
+
+        webpage = self._download_webpage(url, preview_id)
+
+        title = self._html_search_regex(r'<h2 class="[^"]+">(.+?)</h2>', webpage, 'title', fatal=False)
+        if not title:
+            title = self._html_extract_title(webpage)
+
+        players = get_elements_html_by_class('music-player', webpage)
+
+        entries = []
+        for player in players:
+            track = json.loads(extract_attributes(player)["data-queue-item"])
+            formats = [
+                {
+                    'url': track['src'],
+                    'ext': 'ogg',
+                    'format_id': 'http-opus',
+                    'format_note': 'On-site preview',
+                    'abr': 90,
+                    'acodec': 'opus',
+                    'vcodec': 'none',
+                },
+                {
+                    'url': f"https://dondon.channel/track/{track['id']}/download",
+                    'quality': 10,
+                    'format_id': 'download',
+                    'format_note': 'Original',
+                    'vcodec': 'none',
+                },
+                {
+                    'url': f"https://dondon.channel/p/{preview_id}/{track['id']}/download",
+                    'quality': 10,
+                    'format_id': 'download',
+                    'format_note': 'Original',
+                    'vcodec': 'none',
+                },
+            ]
+            self._check_formats(formats, track['id'])
+
+            entries.append(
+                {
+                    'id': track['id'],
+                    'title': track['title'],
+                    'artists': [track['artist']],
+                    'url': track['url'],
+                    'thumbnail': track['cover'],
+                    'formats': formats,
+                },
+            )
+
+        return self.playlist_result(
+            entries,
+            playlist_id=preview_id,
+            playlist_title=title,
+        )
+
+
 class DondonLivestreamIE(InfoExtractor):
     _VALID_URL = r'https?://(?:www\.)?dondon\.channel/live/@(?P<username>[a-z0-9\-]+)'
     _TESTS = [
