@@ -1,20 +1,23 @@
-This repository contains a sample plugin package for [yt-dlp](https://github.com/yt-dlp/yt-dlp#readme). 
+# yt-dlp-dondon
 
-See [yt-dlp plugins](https://github.com/yt-dlp/yt-dlp#plugins) for more details.
+Plugin for yt-dlp to add support for [dondon.channel](https://dondon.channel).
 
+Allows for downloading tracks, tapes/playlists and livestreams.
 
 ## Installation
 
-Requires yt-dlp `2023.01.02` or above.
+See [installing yt-dlp plugins](https://github.com/yt-dlp/yt-dlp#installing-plugins) in yt-dlp's README for more in-depth instructions.
 
-You can install this package with pip:
-```
-python3 -m pip install -U https://github.com/yt-dlp/yt-dlp-sample-plugins/archive/master.zip
-```
+### Into the plugins folder
 
-See [installing yt-dlp plugins](https://github.com/yt-dlp/yt-dlp#installing-plugins) for the other methods this plugin package can be installed.
+[Download the latest .zip](https://github.com/serialuart/yt-dlp-dondon/archive/refs/heads/master.zip) and extract its contents into one of the following directories depending on your OS:
 
+* '''Linux:''' `${XDG_CONFIG_HOME:-$HOME/.config}/yt-dlp/plugins/dondon`
+* '''Windows:''' `%APPDATA%/yt-dlp/plugins/dondon`
+* '''macOS:''' `$HOME/.yt-dlp/plugins/dondon`
 
 ## Development
 
 See the [Plugin Development](https://github.com/yt-dlp/yt-dlp/wiki/Plugin-Development) section of the yt-dlp wiki.
+
+Like upstream yt-dlp, AI contributions are '''not allowed'''.
